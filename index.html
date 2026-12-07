@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivia Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">🧠 Trivia Arena</h1>
+    <nav>
+      <button id="nav-home" class="nav-btn">Home</button>
+      <button id="nav-leaderboard" class="nav-btn">Leaderboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME / ROLE SELECTION -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h2>Who are you?</h2>
+        <p class="subtitle">Pick your role to get started.</p>
+        <div class="role-cards">
+          <button class="role-card" id="btn-role-player">
+            <span class="role-icon">🎮</span>
+            <span class="role-title">Player</span>
+            <span class="role-desc">Answer questions against the clock and climb the leaderboard.</span>
+          </button>
+          <button class="role-card" id="btn-role-editor">
+            <span class="role-icon">✍️</span>
+            <span class="role-title">Editor</span>
+            <span class="role-desc">Add, edit and manage the questions players will face.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITOR -->
+    <section id="view-editor" class="view">
+      <h2>Question Editor</h2>
+      <div class="editor-grid">
+        <form id="question-form" class="card question-form">
+          <h3 id="form-title">Add a new question</h3>
+          <label for="q-text">Question</label>
+          <textarea id="q-text" rows="2" placeholder="Type your question..." required></textarea>
+
+          <label>Answer options <span class="hint">(select the radio next to the correct one)</span></label>
+          <div id="options-inputs">
+            <div class="option-row">
+              <input type="radio" name="correct-option" value="0" checked title="Mark as correct" />
+              <input type="text" class="q-option" data-index="0" placeholder="Option A" required />
+            </div>
+            <div class="option-row">
+              <input type="radio" name="correct-option" value="1" title="Mark as correct" />
+              <input type="text" class="q-option" data-index="1" placeholder="Option B" required />
+            </div>
+            <div class="option-row">
+              <input type="radio" name="correct-option" value="2" title="Mark as correct" />
+              <input type="text" class="q-option" data-index="2" placeholder="Option C" required />
+            </div>
+            <div class="option-row">
+              <input type="radio" name="correct-option" value="3" title="Mark as correct" />
+              <input type="text" class="q-option" data-index="3" placeholder="Option D" required />
+            </div>
+          </div>
+
+          <label for="q-time">Time limit (seconds)</label>
+          <input type="number" id="q-time" min="5" max="300" value="30" required />
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="btn-save-question">Save question</button>
+            <button type="button" class="btn ghost hidden" id="btn-cancel-edit">Cancel edit</button>
+          </div>
+        </form>
+
+        <div class="card question-list-card">
+          <div class="list-header">
+            <h3>Questions (<span id="question-count">0</span>)</h3>
+            <button id="btn-reset-questions" class="btn small ghost">Restore defaults</button>
+          </div>
+          <ul id="question-list" class="question-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-header">
+        <span id="quiz-progress">Question 1 / 10</span>
+        <span id="quiz-score-live">Correct: 0</span>
+      </div>
+      <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+      <div class="card quiz-card">
+        <div class="question-meta">
+          <span id="question-timer">30s</span>
+          <span id="question-last-time" class="hint"></span>
+        </div>
+        <h2 id="quiz-question">Question text</h2>
+        <div id="quiz-options" class="quiz-options"></div>
+      </div>
+      <div class="quiz-footer">
+        <button id="btn-quit-quiz" class="btn ghost">Quit game</button>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="view-results" class="view">
+      <div class="card results-card">
+        <h2>Game over!</h2>
+        <div id="results-summary" class="results-summary"></div>
+        <h3>Save your score</h3>
+        <p class="subtitle">Enter a username or stay anonymous — this appears on the leaderboard.</p>
+        <div class="name-actions">
+          <form id="name-form" class="name-form">
+            <input type="text" id="player-name" maxlength="20" placeholder="Your username" />
+            <button type="submit" class="btn primary">Save with username</button>
+          </form>
+          <button id="btn-anonymous" class="btn outline">Save as anonymous</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="view-leaderboard" class="view">
+      <h2>🏆 Leaderboard</h2>
+      <p class="subtitle">Ranked by correct answers, then by fastest total time.</p>
+      <div class="card table-card">
+        <table class="leaderboard">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Correct</th>
+              <th>Total time</th>
+              <th>Avg / question</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+        <p id="leaderboard-empty" class="empty hidden">No scores yet. Be the first to play!</p>
+        <div class="form-actions">
+          <button id="btn-clear-leaderboard" class="btn small ghost">Clear leaderboard</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
