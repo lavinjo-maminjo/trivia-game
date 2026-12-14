@@ -1386,6 +1386,1306 @@
       ],
       "tocanIndeks": 2,
       "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-07",
+      "kategorijaId": "latinski",
+      "pitanje": "Koliko tempora ima konjunktiv u latinskom jeziku?",
+      "opcije": [
+        "Dva",
+        "Tri",
+        "Četiri",
+        "Šest"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-08",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji se način (modus) u latinskom koristi za izražavanje želje, namjere i mogućnosti?",
+      "opcije": [
+        "Konjunktiv",
+        "Imperativ",
+        "Infinitiv",
+        "Indikativ"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-09",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji oblik konjunktiv u latinskom NE ima?",
+      "opcije": [
+        "Futur",
+        "Perfectum",
+        "Praesens",
+        "Imperfectum"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-10",
+      "kategorijaId": "latinski",
+      "pitanje": "Kakve osobne završetke ima konjunktiv aktiv (aktivna konjugacija) u svim vremenima?",
+      "opcije": [
+        "-bam, -bas, -bat, -bamus, -batis, -bant",
+        "-o, -s, -t, -mus, -tis, -nt",
+        "-m, -s, -t, -mus, -tis, -nt",
+        "-r, -ris, -tur, -mur, -mini, -ntur"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-11",
+      "kategorijaId": "latinski",
+      "pitanje": "Što konjunktiv najčešće izražava nasuprot indikativu?",
+      "opcije": [
+        "Sigurnu činjenicu",
+        "Neizvjesnost, želju ili namjeru",
+        "Naredbu",
+        "Trajanje radnje"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-12",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se zove konjunktiv kojim potičemo na radnju (tzv. „zovimo!”)?",
+      "opcije": [
+        "Optativus",
+        "Potentialis",
+        "Prohibitivus",
+        "Hortativus"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-13",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se zove konjunktiv koji izražava želju?",
+      "opcije": [
+        "Potentialis",
+        "Dubitativus",
+        "Hortativus",
+        "Optativus"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-14",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se zove konjunktiv koji izražava mogućnost („rekao bih”)?",
+      "opcije": [
+        "Consecutivus",
+        "Optativus",
+        "Potentialis",
+        "Finalis"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-15",
+      "kategorijaId": "latinski",
+      "pitanje": "Koja se riječ najčešće koristi za uvođenje rečenice-želje?",
+      "opcije": [
+        "Quod",
+        "Utinam",
+        "Quia",
+        "Sed"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-16",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji se veznici najčešće koriste uz konjunktiv u zavisnim rečenicama?",
+      "opcije": [
+        "ut, ne, cum, si",
+        "nam, enim, igitur",
+        "-que, -ve",
+        "et, sed, aut"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-17",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola voco, vocare (zvati)?",
+      "opcije": [
+        "Vocem",
+        "Vocabo",
+        "Voco",
+        "Vocavi"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-18",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva glagola voco?",
+      "opcije": [
+        "Vocate",
+        "Vocat",
+        "Vocet",
+        "Vocabit"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-19",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice množine prezensa konjunktiva glagola voco?",
+      "opcije": [
+        "Vocamus",
+        "Vocabimus",
+        "Vocemus",
+        "Vocabamus"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-20",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva glagola voco?",
+      "opcije": [
+        "Vocent",
+        "Vocabunt",
+        "Vocarent",
+        "Vocant"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-21",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola moneo, monere (opominjati)?",
+      "opcije": [
+        "Monebo",
+        "Monui",
+        "Moneo",
+        "Moneam"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-22",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva glagola moneo?",
+      "opcije": [
+        "Mone",
+        "Monet",
+        "Moneat",
+        "Monebit"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-23",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva glagola moneo?",
+      "opcije": [
+        "Moneant",
+        "Monent",
+        "Monebunt",
+        "Monerent"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-24",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola rego, regere (vladati)?",
+      "opcije": [
+        "Regam",
+        "Regit",
+        "Regem",
+        "Rego"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-25",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva glagola rego?",
+      "opcije": [
+        "Reget",
+        "Regant",
+        "Regit",
+        "Regat"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-26",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva glagola rego?",
+      "opcije": [
+        "Regentur",
+        "Regunt",
+        "Regant",
+        "Regerent"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-27",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola audio, audire (čuti)?",
+      "opcije": [
+        "Audio",
+        "Audiam",
+        "Audibam",
+        "Audivi"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-28",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva glagola audio?",
+      "opcije": [
+        "Audiat",
+        "Audiet",
+        "Audite",
+        "Audit"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-29",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice množine prezensa konjunktiva glagola audio?",
+      "opcije": [
+        "Audiemus",
+        "Audiremus",
+        "Audimus",
+        "Audiamus"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-30",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva glagola audio?",
+      "opcije": [
+        "Audirent",
+        "Audiant",
+        "Audiunt",
+        "Audient"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-31",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola capio, capere (uzimati)?",
+      "opcije": [
+        "Capio",
+        "Capiam",
+        "Capiebam",
+        "Cepi"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-32",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva glagola capio?",
+      "opcije": [
+        "Capiat",
+        "Capiet",
+        "Capere",
+        "Capit"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-33",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 2. lice jednine prezensa konjunktiva glagola voco?",
+      "opcije": [
+        "Vocabis",
+        "Vocaveris",
+        "Vocas",
+        "Voces"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-34",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 2. lice jednine prezensa konjunktiva glagola moneo?",
+      "opcije": [
+        "Monueris",
+        "Mones",
+        "Moneas",
+        "Monebis"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-35",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 2. lice množine prezensa konjunktiva glagola audio?",
+      "opcije": [
+        "Auditis",
+        "Audiatis",
+        "Audietis",
+        "Audite"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-36",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 2. lice množine prezensa konjunktiva glagola rego?",
+      "opcije": [
+        "Regatis",
+        "Regetis",
+        "Regite",
+        "Regitis"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-37",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola sum, esse (biti)?",
+      "opcije": [
+        "Eram",
+        "Ero",
+        "Sum",
+        "Sim"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-38",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Erit",
+        "Est",
+        "Sit",
+        "Erat"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-39",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice množine prezensa konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Sumus",
+        "Simus",
+        "Eramus",
+        "Erimus"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-40",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Sint",
+        "Erunt",
+        "Essent",
+        "Sunt"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-41",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva glagola possum, posse (moći)?",
+      "opcije": [
+        "Possim",
+        "Potero",
+        "Possum",
+        "Possem"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-42",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se gradi imperfectum coniunctivi?",
+      "opcije": [
+        "Od supina + sim",
+        "Od temena prezenta + a + završetci",
+        "Od infinitiva prezenta + m + osobni završetci",
+        "Od perfektnog temena + erim"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-43",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocabam",
+        "Vocarem",
+        "Vocaverim",
+        "Vocabo"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-44",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine imperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocaret",
+        "Vocaverit",
+        "Vocabit",
+        "Vocabat"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-45",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine imperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocaverint",
+        "Vocabantur",
+        "Vocabant",
+        "Vocarent"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-46",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva glagola moneo?",
+      "opcije": [
+        "Monebo",
+        "Monebam",
+        "Monerem",
+        "Monuerim"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-47",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine imperfekta konjunktiva glagola moneo?",
+      "opcije": [
+        "Monebat",
+        "Moneret",
+        "Monuerit",
+        "Monebant"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-48",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva glagola rego?",
+      "opcije": [
+        "Regerem",
+        "Rexerim",
+        "Regeret",
+        "Regebam"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-49",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine imperfekta konjunktiva glagola rego?",
+      "opcije": [
+        "Rexerit",
+        "Regerent",
+        "Regebat",
+        "Regeret"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-50",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva glagola audio?",
+      "opcije": [
+        "Audiam",
+        "Audiebam",
+        "Audirem",
+        "Audiverim"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-51",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine imperfekta konjunktiva glagola audio?",
+      "opcije": [
+        "Audiebant",
+        "Audirent",
+        "Audivissent",
+        "Audiant"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-52",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva glagola capio?",
+      "opcije": [
+        "Caperem",
+        "Ceperim",
+        "Capiam",
+        "Capiebam"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-53",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Fuerim",
+        "Ero",
+        "Eram",
+        "Essem"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-54",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine imperfekta konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Essent",
+        "Erat",
+        "Esset",
+        "Fuerit"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-55",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine imperfekta konjunktiva glagola possum, posse?",
+      "opcije": [
+        "Poterant",
+        "Possent",
+        "Potuerint",
+        "Possint"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-56",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine imperfekta konjunktiva glagola eo, ire (ići)?",
+      "opcije": [
+        "Iret",
+        "Ivit",
+        "Ibit",
+        "Ibat"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-57",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se gradi perfectum coniunctivi aktiv?",
+      "opcije": [
+        "Od infinitiva prezenta + m",
+        "Od supina + sim",
+        "Od temena prezenta + erim",
+        "Od perfektnog temena + erim"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-58",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine perfekta konjunktiva glagola voco (perfect: vocavi)?",
+      "opcije": [
+        "Vocabo",
+        "Vocavi",
+        "Vocaverim",
+        "Vocavissem"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-59",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 2. lice jednine perfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocavisti",
+        "Vocaveris",
+        "Vocavisses",
+        "Vocaverit"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-60",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine perfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocaverit",
+        "Vocavisset",
+        "Vocaverint",
+        "Vocavit"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-61",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine perfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocavissent",
+        "Vocabant",
+        "Vocaverunt",
+        "Vocaverint"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-62",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine perfekta konjunktiva glagola moneo (perfect: monui)?",
+      "opcije": [
+        "Monebo",
+        "Monui",
+        "Monuerim",
+        "Monuissem"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-63",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine perfekta konjunktiva glagola moneo?",
+      "opcije": [
+        "Monuit",
+        "Monuerit",
+        "Monuisset",
+        "Monuerint"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-64",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine perfekta konjunktiva glagola rego (perfect: rexi)?",
+      "opcije": [
+        "Rexerim",
+        "Rexissem",
+        "Regerem",
+        "Rexi"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-65",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine perfekta konjunktiva glagola audio (perfect: audivi)?",
+      "opcije": [
+        "Audivisset",
+        "Audierint",
+        "Audivit",
+        "Audiverit"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-66",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine perfekta konjunktiva glagola audio?",
+      "opcije": [
+        "Audiebant",
+        "Audiverunt",
+        "Audiverint",
+        "Audivissent"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-67",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine perfekta konjunktiva glagola capio (perfect: cepi)?",
+      "opcije": [
+        "Cepi",
+        "Ceperim",
+        "Cepissem",
+        "Capiam"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-68",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine perfekta konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Fuerim",
+        "Fuissem",
+        "Sim",
+        "Fui"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-69",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine perfekta konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Fuisset",
+        "Sit",
+        "Fuit",
+        "Fuerit"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-70",
+      "kategorijaId": "latinski",
+      "pitanje": "Koje je vrijeme oblik „vocaverit” ako je konjunktiv?",
+      "opcije": [
+        "Pluskvamperfekt",
+        "Prezens",
+        "Imperfekt",
+        "Perfekt"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-71",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine perfekta konjunktiva glagola possum (perfect: potui)?",
+      "opcije": [
+        "Potui",
+        "Potuerim",
+        "Potuissem",
+        "Possim"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-72",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se gradi plusquamperfectum coniunctivi aktiv?",
+      "opcije": [
+        "Od perfektnog temena + issem",
+        "Od infinitiva + m",
+        "Od prezensa + bam",
+        "Od perfektnog temena + erim"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-73",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine pluskvamperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocaverim",
+        "Vocaverint",
+        "Vocaveram",
+        "Vocavissem"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-74",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 2. lice jednine pluskvamperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocaveratis",
+        "Vocaveras",
+        "Vocavisses",
+        "Vocaveris"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-75",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine pluskvamperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocaverat",
+        "Vocavisset",
+        "Vocaverit",
+        "Vocavissent"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-76",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine pluskvamperfekta konjunktiva glagola voco?",
+      "opcije": [
+        "Vocavissent",
+        "Vocaverint",
+        "Vocabant",
+        "Vocaverant"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-77",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine pluskvamperfekta konjunktiva glagola moneo?",
+      "opcije": [
+        "Monuerim",
+        "Monuerint",
+        "Monueram",
+        "Monuissem"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-78",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine pluskvamperfekta konjunktiva glagola rego (perfect: rexi)?",
+      "opcije": [
+        "Rexissent",
+        "Rexerat",
+        "Rexisset",
+        "Rexerit"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-79",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine pluskvamperfekta konjunktiva glagola audio?",
+      "opcije": [
+        "Audiverant",
+        "Audivissent",
+        "Audiverint",
+        "Audirent"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-80",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine pluskvamperfekta konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Fuissem",
+        "Fuerim",
+        "Essem",
+        "Fueram"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-81",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine pluskvamperfekta konjunktiva glagola sum, esse?",
+      "opcije": [
+        "Fuerit",
+        "Esset",
+        "Fuerat",
+        "Fuisset"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-82",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine prezensa konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocabor",
+        "Vocor",
+        "Vocer",
+        "Vocabar"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-83",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocatur",
+        "Vocetur",
+        "Vocabatur",
+        "Vocabitur"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-84",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocentur",
+        "Vocabantur",
+        "Vocarentur",
+        "Vocantur"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-85",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine prezensa konjunktiva pasiv glagola moneo?",
+      "opcije": [
+        "Monebatur",
+        "Moneantur",
+        "Monetur",
+        "Moneatur"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-86",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine prezensa konjunktiva pasiv glagola audio?",
+      "opcije": [
+        "Audirentur",
+        "Audiuntur",
+        "Audiantur",
+        "Audiebantur"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-87",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 1. lice jednine imperfekta konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocabar",
+        "Vocarer",
+        "Vocaber",
+        "Vocer"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-88",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice množine imperfekta konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocarentur",
+        "Vocentur",
+        "Vocabuntur",
+        "Vocabantur"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-89",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se gradi perfectum coniunctivi pasiv?",
+      "opcije": [
+        "Od prezensa pasiva + tur",
+        "Od supina + eram",
+        "Od perfektnog temena + erim",
+        "Od participa perfekta pasiva (PPP) + oblici glagola sim"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-90",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine perfekta konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocatus erat",
+        "Vocatus est",
+        "Vocatus sit",
+        "Vocatus erit"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-91",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji je 3. lice jednine pluskvamperfekta konjunktiva pasiv glagola voco?",
+      "opcije": [
+        "Vocatus erat",
+        "Vocatus esset",
+        "Vocatus erit",
+        "Vocatus sit"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-92",
+      "kategorijaId": "latinski",
+      "pitanje": "Što izriče rečenica „Vocemus!”?",
+      "opcije": [
+        "Zovimo! (poticaj)",
+        "Zvali su!",
+        "Da si zvao!",
+        "Zvat ću!"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-93",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se zove konjunktiv u rečenici „Vocemus!”?",
+      "opcije": [
+        "Potentialis",
+        "Consecutivus",
+        "Optativus",
+        "Hortativus"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-94",
+      "kategorijaId": "latinski",
+      "pitanje": "Što izriče rečenica „Ne voces!”?",
+      "opcije": [
+        "Zovi!",
+        "Ne zovi! (zabrana)",
+        "Ne zvat ćeš!",
+        "Nisi zvao!"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-95",
+      "kategorijaId": "latinski",
+      "pitanje": "Što izriče rečenica „Utinam veniat!”?",
+      "opcije": [
+        "Doći će.",
+        "Kamo sreće da dođe! (želja)",
+        "Dođi!",
+        "Došao je."
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-96",
+      "kategorijaId": "latinski",
+      "pitanje": "U rečenici „Venio ut te videam” konjunktiv označava…",
+      "opcije": [
+        "svrhu (finalnu rečenicu)",
+        "uvjet",
+        "vrijeme",
+        "posljedicu"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-97",
+      "kategorijaId": "latinski",
+      "pitanje": "Kojim se veznikom uvodi finalna rečenica s negacijom („da ne…”)?",
+      "opcije": [
+        "Cum",
+        "Si",
+        "Ut",
+        "Ne"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-98",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako se prevodi „cum” kada stoji uz konjunktiv u pripovijedanju (cum historicum)?",
+      "opcije": [
+        "da bi",
+        "pošto, jer",
+        "kada (u prošlosti)",
+        "iako"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-99",
+      "kategorijaId": "latinski",
+      "pitanje": "U zavisnom pitanju (npr. „Quaero quid agas”) glagol zavisne rečenice stoji u…",
+      "opcije": [
+        "indikativu",
+        "konjunktivu",
+        "imperativu",
+        "infinitivu"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-100",
+      "kategorijaId": "latinski",
+      "pitanje": "U rečenici „Si hoc dicas, erras” konjunktiv „dicas” označava…",
+      "opcije": [
+        "svrhu",
+        "želju",
+        "posljedicu",
+        "uvjet"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-101",
+      "kategorijaId": "latinski",
+      "pitanje": "Nakon glagola traženja i naredbe (npr. „Rogo te ut venias”) konjunktiv izriče…",
+      "opcije": [
+        "mjesto",
+        "posljedicu",
+        "želju ili naredbu",
+        "vrijeme"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-102",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji konjunktiv se koristi u finalnoj rečenici ako je glavni glagol u sadašnjem vremenu?",
+      "opcije": [
+        "Futur",
+        "Imperfectum coniunctivi",
+        "Praesens coniunctivi",
+        "Perfectum coniunctivi"
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-103",
+      "kategorijaId": "latinski",
+      "pitanje": "Koji konjunktiv se koristi u finalnoj rečenici ako je glavni glagol u prošlom vremenu?",
+      "opcije": [
+        "Praesens coniunctivi",
+        "Imperfectum coniunctivi",
+        "Perfectum coniunctivi aktiv na -erim",
+        "Pluskvamperfekt indikativa"
+      ],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-104",
+      "kategorijaId": "latinski",
+      "pitanje": "Što izražava rečenica „Tam fortis est ut omnes eum laudent”?",
+      "opcije": [
+        "posljedicu (consecutivus)",
+        "uvjet",
+        "vrijeme",
+        "svrhu"
+      ],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-105",
+      "kategorijaId": "latinski",
+      "pitanje": "Kako prevodimo konjunktiv potencijala u sadašnjosti (npr. „Dicam”)?",
+      "opcije": [
+        "Reci!",
+        "Govorio sam.",
+        "Govorim.",
+        "Rekao bih. (mogućnost)"
+      ],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-106",
+      "kategorijaId": "latinski",
+      "pitanje": "Što izriče rečenica „Bene dicatis!”?",
+      "opcije": [
+        "Da ste dobro govorili (uvjet).",
+        "Dobro govorite (izjavno)",
+        "Dobro govorite! (želja/pohvala)",
+        "Dobro su govorili."
+      ],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
     }
   ]
 }
