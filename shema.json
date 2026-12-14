@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/lavinjo-maminjo/trivia-game/main/shema.json",
+  "title": "Baza pitanja – Trivia Arena (KNGZ)",
+  "description": "Shema za brzi uvoz kategorija i pitanja. Datoteka moze sadrzavati cijeli objekt s kategorijama i pitanjima ili samo polje pitanja.",
+  "type": "object",
+  "required": ["kategorije", "pitanja"],
+  "additionalProperties": false,
+  "properties": {
+    "kategorije": {
+      "type": "array",
+      "description": "Popis kategorija (predmeta).",
+      "items": { "$ref": "#/definitions/kategorija" }
+    },
+    "pitanja": {
+      "type": "array",
+      "description": "Popis pitanja. Svako pitanje pripada jednoj kategoriji preko kategorijaId.",
+      "items": { "$ref": "#/definitions/pitanje" }
+    }
+  },
+  "definitions": {
+    "kategorija": {
+      "type": "object",
+      "required": ["id", "naziv"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Jedinstveni identifikator kategorije, npr. \"latinski\"."
+        },
+        "naziv": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Naziv predmeta, npr. \"Latinski jezik\"."
+        },
+        "ikona": {
+          "type": "string",
+          "description": "Opcionalno: emoji ikona kategorije, npr. \"🏛️\".",
+          "default": "📚"
+        },
+        "opis": {
+          "type": "string",
+          "description": "Opcionalni kratki opis kategorije."
+        }
+      }
+    },
+    "pitanje": {
+      "type": "object",
+      "required": ["id", "kategorijaId", "pitanje", "opcije", "tocanIndeks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Jedinstveni identifikator pitanja, npr. \"lat-01\". Ako id vec postoji, pitanje se azurira."
+        },
+        "kategorijaId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mora odgovarati id-u postojece kategorije ili kategorije iz istog uvoza."
+        },
+        "pitanje": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tekst pitanja."
+        },
+        "opcije": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "description": "Ponudeni odgovori (2–4). Prva cetiri slova prikaza su A, B, C, D.",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "tocanIndeks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Indeks tocnog odgovora u polju opcije (0 = A, 1 = B, 2 = C, 3 = D). Pokazuje se igracu nakon sto odgovori."
+        },
+        "vrijemeSekunde": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300,
+          "description": "Vremensko ogranicenje za odgovor u sekundama.",
+          "default": 30
+        }
+      }
+    }
+  }
+}

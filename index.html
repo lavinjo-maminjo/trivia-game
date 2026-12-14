@@ -1,147 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trivia Arena</title>
+  <title>Kviz Znanja – KNGZ</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <h1 class="logo">🧠 Trivia Arena</h1>
+    <h1 class="logo">🧠 Kviz Znanja</h1>
     <nav>
-      <button id="nav-home" class="nav-btn">Home</button>
-      <button id="nav-leaderboard" class="nav-btn">Leaderboard</button>
+      <button id="nav-home" class="nav-btn">Početna</button>
+      <button id="nav-leaderboard" class="nav-btn">Ljestvica</button>
     </nav>
   </header>
 
   <main>
-    <!-- HOME / ROLE SELECTION -->
+    <!-- POČETNA / ODABIR ULOGE -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <h2>Who are you?</h2>
-        <p class="subtitle">Pick your role to get started.</p>
+        <h2>Tko si danas?</h2>
+        <p class="subtitle">Odaberi svoju ulogu za nastavak.</p>
         <div class="role-cards">
           <button class="role-card" id="btn-role-player">
             <span class="role-icon">🎮</span>
-            <span class="role-title">Player</span>
-            <span class="role-desc">Answer questions against the clock and climb the leaderboard.</span>
+            <span class="role-title">Igrač</span>
+            <span class="role-desc">Odgovaraj na pitanja protiv vremena i penji se na ljestvicu najboljih.</span>
           </button>
           <button class="role-card" id="btn-role-editor">
             <span class="role-icon">✍️</span>
-            <span class="role-title">Editor</span>
-            <span class="role-desc">Add, edit and manage the questions players will face.</span>
+            <span class="role-title">Uređivač</span>
+            <span class="role-desc">Dodavaj, mijenjaj i upravljaj kategorijama i pitanjima koja igrač rješava.</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- EDITOR -->
+    <!-- UREĐIVAČ -->
     <section id="view-editor" class="view">
-      <h2>Question Editor</h2>
-      <div class="editor-grid">
-        <form id="question-form" class="card question-form">
-          <h3 id="form-title">Add a new question</h3>
-          <label for="q-text">Question</label>
-          <textarea id="q-text" rows="2" placeholder="Type your question..." required></textarea>
+      <h2>Uređivač baze pitanja</h2>
+      <p class="subtitle">Upravljaj kategorijama (predmetima) i pitanjima, ili brzo uvezi nova pitanja putem JSON datoteke.</p>
 
-          <label>Answer options <span class="hint">(select the radio next to the correct one)</span></label>
+      <div class="editor-grid">
+        <!-- KATEGORIJE -->
+        <div class="card">
+          <h3>Kategorije (predmeti)</h3>
+          <form id="category-form">
+            <label for="cat-name">Naziv predmeta</label>
+            <input type="text" id="cat-name" placeholder="npr. Latinski jezik" required />
+
+            <label for="cat-icon">Ikona (emoji) <span class="hint">(neobavezno)</span></label>
+            <input type="text" id="cat-icon" maxlength="4" placeholder="🏛️" />
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="btn-save-category">Dodaj kategoriju</button>
+              <button type="button" class="btn ghost hidden" id="btn-cancel-category">Odustani</button>
+            </div>
+          </form>
+          <ul id="category-list" class="category-list"></ul>
+        </div>
+
+        <!-- JSON UVOZ / IZVOZ -->
+        <div class="card">
+          <h3>Brzi uvoz / izvoz (JSON)</h3>
+          <p class="hint">Uvezi pitanja pripremljena po shemi <strong>shema.json</strong> (vidi datoteku <strong>pitanja.json</strong> kao primjer). Kategorije i pitanja s novim id-ovima dodaju se, a s postojećim ažuriraju.</p>
+          <label for="json-file">Odaberi datoteku (.json)</label>
+          <input type="file" id="json-file" accept=".json,application/json" />
+
+          <label for="json-text">…ili zalijepi JSON</label>
+          <textarea id="json-text" rows="6" placeholder='{"kategorije": [...], "pitanja": [...]}  ili  [ { "kategorijaId": "latinski", ... } ]'></textarea>
+
+          <div class="form-actions">
+            <button id="btn-import-json" class="btn primary">Uvezi podatke</button>
+            <button id="btn-export-json" class="btn outline">Izvezi sve (JSON)</button>
+            <button id="btn-reset-data" class="btn danger">Vrati zadane podatke</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PITANJA -->
+      <div class="editor-grid questions-section">
+        <form id="question-form" class="card">
+          <h3 id="form-title">Dodaj novo pitanje</h3>
+
+          <label for="q-category">Kategorija (predmet)</label>
+          <select id="q-category" required></select>
+
+          <label for="q-text">Tekst pitanja</label>
+          <textarea id="q-text" rows="2" placeholder="Upiši pitanje…" required></textarea>
+
+          <label>Odgovori <span class="hint">(označi krug uz točan odgovor)</span></label>
           <div id="options-inputs">
             <div class="option-row">
-              <input type="radio" name="correct-option" value="0" checked title="Mark as correct" />
-              <input type="text" class="q-option" data-index="0" placeholder="Option A" required />
+              <input type="radio" name="correct-option" value="0" checked title="Označi kao točan odgovor" />
+              <input type="text" class="q-option" data-index="0" placeholder="Odgovor A" required />
             </div>
             <div class="option-row">
-              <input type="radio" name="correct-option" value="1" title="Mark as correct" />
-              <input type="text" class="q-option" data-index="1" placeholder="Option B" required />
+              <input type="radio" name="correct-option" value="1" title="Označi kao točan odgovor" />
+              <input type="text" class="q-option" data-index="1" placeholder="Odgovor B" required />
             </div>
             <div class="option-row">
-              <input type="radio" name="correct-option" value="2" title="Mark as correct" />
-              <input type="text" class="q-option" data-index="2" placeholder="Option C" required />
+              <input type="radio" name="correct-option" value="2" title="Označi kao točan odgovor" />
+              <input type="text" class="q-option" data-index="2" placeholder="Odgovor C" required />
             </div>
             <div class="option-row">
-              <input type="radio" name="correct-option" value="3" title="Mark as correct" />
-              <input type="text" class="q-option" data-index="3" placeholder="Option D" required />
+              <input type="radio" name="correct-option" value="3" title="Označi kao točan odgovor" />
+              <input type="text" class="q-option" data-index="3" placeholder="Odgovor D" required />
             </div>
           </div>
 
-          <label for="q-time">Time limit (seconds)</label>
+          <label for="q-time">Vremensko ograničenje (sekunde)</label>
           <input type="number" id="q-time" min="5" max="300" value="30" required />
 
           <div class="form-actions">
-            <button type="submit" class="btn primary" id="btn-save-question">Save question</button>
-            <button type="button" class="btn ghost hidden" id="btn-cancel-edit">Cancel edit</button>
+            <button type="submit" class="btn primary" id="btn-save-question">Spremi pitanje</button>
+            <button type="button" class="btn ghost hidden" id="btn-cancel-edit">Odustani od uređivanja</button>
           </div>
         </form>
 
-        <div class="card question-list-card">
+        <div class="card">
           <div class="list-header">
-            <h3>Questions (<span id="question-count">0</span>)</h3>
-            <button id="btn-reset-questions" class="btn small ghost">Restore defaults</button>
+            <h3>Pitanja (<span id="question-count">0</span>)</h3>
+            <select id="filter-category" class="filter-select"></select>
           </div>
           <ul id="question-list" class="question-list"></ul>
         </div>
       </div>
     </section>
 
-    <!-- QUIZ -->
-    <section id="view-quiz" class="view">
+    <!-- ODABIR KATEGORIJE (IGRAČ) -->
+    <section id="view-odabir" class="view">
+      <h2>Odaberi kategoriju</h2>
+      <p class="subtitle">Igraj pitanja jednog predmeta ili pomiješaj sve kategorije.</p>
+      <div id="category-choices" class="category-choices"></div>
+      <div class="form-actions">
+        <button id="btn-back-home" class="btn ghost">← Natrag</button>
+      </div>
+    </section>
+
+    <!-- IGRA -->
+    <section id="view-igra" class="view">
       <div class="quiz-header">
-        <span id="quiz-progress">Question 1 / 10</span>
-        <span id="quiz-score-live">Correct: 0</span>
+        <span id="quiz-progress">Pitanje 1 / 10</span>
+        <span id="quiz-score-live">Točno: 0</span>
       </div>
       <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
       <div class="card quiz-card">
         <div class="question-meta">
-          <span id="question-timer">30s</span>
+          <span id="question-timer">30 s</span>
           <span id="question-last-time" class="hint"></span>
         </div>
-        <h2 id="quiz-question">Question text</h2>
+        <h2 id="quiz-question">Tekst pitanja</h2>
         <div id="quiz-options" class="quiz-options"></div>
+        <p id="correct-answer-reveal" class="correct-reveal hidden"></p>
       </div>
       <div class="quiz-footer">
-        <button id="btn-quit-quiz" class="btn ghost">Quit game</button>
+        <button id="btn-quit-quiz" class="btn ghost">Odustani</button>
       </div>
     </section>
 
-    <!-- RESULTS -->
-    <section id="view-results" class="view">
+    <!-- REZULTATI -->
+    <section id="view-rezultati" class="view">
       <div class="card results-card">
-        <h2>Game over!</h2>
+        <h2>Kraj igre!</h2>
         <div id="results-summary" class="results-summary"></div>
-        <h3>Save your score</h3>
-        <p class="subtitle">Enter a username or stay anonymous — this appears on the leaderboard.</p>
+        <h3>Spremi svoj rezultat</h3>
+        <p class="subtitle">Upiši nadimak ili ostani anoniman — ovako ćeš se pojaviti na ljestvici.</p>
         <div class="name-actions">
           <form id="name-form" class="name-form">
-            <input type="text" id="player-name" maxlength="20" placeholder="Your username" />
-            <button type="submit" class="btn primary">Save with username</button>
+            <input type="text" id="player-name" maxlength="20" placeholder="Tvoj nadimak" />
+            <button type="submit" class="btn primary">Spremi s nadimkom</button>
           </form>
-          <button id="btn-anonymous" class="btn outline">Save as anonymous</button>
+          <button id="btn-anonymous" class="btn outline">Spremi anonimno</button>
         </div>
       </div>
     </section>
 
-    <!-- LEADERBOARD -->
-    <section id="view-leaderboard" class="view">
-      <h2>🏆 Leaderboard</h2>
-      <p class="subtitle">Ranked by correct answers, then by fastest total time.</p>
+    <!-- LJESTVICA -->
+    <section id="view-ljestvica" class="view">
+      <h2>🏆 Ljestvica najboljih</h2>
+      <p class="subtitle">Poredano po broju točnih odgovora, zatim po ukupnome vremenu (brže je bolje).</p>
       <div class="card table-card">
         <table class="leaderboard">
           <thead>
             <tr>
               <th>#</th>
-              <th>Player</th>
-              <th>Correct</th>
-              <th>Total time</th>
-              <th>Avg / question</th>
-              <th>Date</th>
+              <th>Igrač</th>
+              <th>Točno</th>
+              <th>Ukupno vrijeme</th>
+              <th>Prosječno / pitanje</th>
+              <th>Datum</th>
             </tr>
           </thead>
           <tbody id="leaderboard-body"></tbody>
         </table>
-        <p id="leaderboard-empty" class="empty hidden">No scores yet. Be the first to play!</p>
+        <p id="leaderboard-empty" class="empty hidden">Još nema rezultata. Budi prvi koji će igrati!</p>
         <div class="form-actions">
-          <button id="btn-clear-leaderboard" class="btn small ghost">Clear leaderboard</button>
+          <button id="btn-clear-leaderboard" class="btn small ghost">Očisti ljestvicu</button>
         </div>
       </div>
     </section>
