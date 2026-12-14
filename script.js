@@ -414,22 +414,19 @@ function validirajUvoz(podatak) {
   return { noveKategorije, novaPitanja };
 }
 
-function uveziPodatke(podatak) {
-  const provjera = validirajUvoz(podatak);
-  if (provjera.greska) { prikaziToast("❌ " + provjera.greska); return false; }
-
+function primijeniUvoz(noveKategorije, novaPitanja, tise = false) {
   let dodaneKat = 0, azuriraneKat = 0, dodanaPit = 0, azuriranaPit = 0;
 
-  for (const k of provjera.noveKategorije) {
+  for (const k of noveKategorije) {
     const postojeca = kategorijaPoId(k.id);
     if (postojeca) { Object.assign(postojeca, { naziv: k.naziv, ikona: k.ikona || postojeca.ikona }); azuriraneKat++; }
     else { kategorije.push({ id: k.id, naziv: k.naziv, ikona: k.ikona || "📚", opis: k.opis }); dodaneKat++; }
   }
 
   const poznatiId = new Set(kategorije.map((k) => k.id));
-  for (const p of provjera.novaPitanja) {
+  for (const p of novaPitanja) {
     if (!poznatiId.has(p.kategorijaId)) {
-      prikaziToast(`❌ Pitanje "${p.id}" upućuje na nepoznatu kategoriju "${p.kategorijaId}" — preskočeno.`);
+      if (!tise) prikaziToast(`❌ Pitanje "${p.id}" upućuje na nepoznatu kategoriju "${p.kategorijaId}" — preskočeno.`);
       continue;
     }
     const postojce = pitanja.find((x) => x.id === p.id);
@@ -441,12 +438,39 @@ function uveziPodatke(podatak) {
     else { pitanja.push(normalizirano); dodanaPit++; }
   }
 
+  return { dodaneKat, azuriraneKat, dodanaPit, azuriranaPit };
+}
+
+function uveziPodatke(podatak) {
+  const provjera = validirajUvoz(podatak);
+  if (provjera.greska) { prikaziToast("❌ " + provjera.greska); return false; }
+
+  const r = primijeniUvoz(provjera.noveKategorije, provjera.novaPitanja);
+
   spremiSve();
   renderKategorijaPopis();
   renderPopunSelektore();
   renderPitanjaPopis();
-  prikaziToast(`✅ Uvezeno: +${dodaneKat} kategorija, ~${azuriraneKat} ažuriranih, +${dodanaPit} pitanja, ~${azuriranaPit} ažuriranih`);
+  prikaziToast(`✅ Uvezeno: +${r.dodaneKat} kategorija, ~${r.azuriraneKat} ažuriranih, +${r.dodanaPit} pitanja, ~${r.azuriranaPit} ažuriranih`);
   return true;
+}
+
+async function ucitajBazuIzDatoteke() {
+  try {
+    const odgovor = await fetch("pitanja.json", { cache: "no-store" });
+    if (!odgovor.ok) return;
+    const provjera = validirajUvoz(await odgovor.json());
+    if (provjera.greska) return;
+    const r = primijeniUvoz(provjera.noveKategorije, provjera.novaPitanja, true);
+    if (!r.dodaneKat && !r.azuriraneKat && !r.dodanaPit && !r.azuriranaPit) return;
+    spremiSve();
+    renderKategorijaPopis();
+    renderPopunSelektore();
+    renderPitanjaPopis();
+    prikaziToast(`✅ Baza osvježena iz pitanja.json: +${r.dodaneKat} kategorija, +${r.dodanaPit} pitanja`);
+  } catch (e) {
+    /* datoteka nedostupna (npr. lokalno otvaranje bez poslužitelja) — ostaju postojeći podaci */
+  }
 }
 
 $("btn-import-json").addEventListener("click", () => {
@@ -499,6 +523,7 @@ $("btn-reset-data").addEventListener("click", () => {
   renderPopunSelektore();
   renderPitanjaPopis();
   prikaziToast("Zadani podaci vraćeni");
+  ucitajBazuIzDatoteke();
 });
 
 /* ============ IGRA ============ */
@@ -787,3 +812,4 @@ renderPopunSelektore();
 renderPitanjaPopis();
 renderLjestvicu();
 prikaziPogled("home");
+ucitajBazuIzDatoteke();
