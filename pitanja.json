@@ -1,0 +1,431 @@
+{
+  "kategorije": [
+    { "id": "hrvatski", "naziv": "Hrvatski jezik i književnost", "ikona": "📖" },
+    { "id": "latinski", "naziv": "Latinski jezik", "ikona": "🏛️" },
+    { "id": "grčki", "naziv": "Starogrčki jezik", "ikona": "🏺" },
+    { "id": "matematika", "naziv": "Matematika", "ikona": "➗" },
+    { "id": "povijest", "naziv": "Povijest", "ikona": "📜" },
+    { "id": "geografija", "naziv": "Geografija", "ikona": "🗺️" },
+    { "id": "biologija", "naziv": "Biologija", "ikona": "🧬" },
+    { "id": "kemija", "naziv": "Kemija", "ikona": "⚗️" },
+    { "id": "fizika", "naziv": "Fizika", "ikona": "⚛️" },
+    { "id": "informatika", "naziv": "Informatika", "ikona": "💻" },
+    { "id": "engleski", "naziv": "Engleski jezik", "ikona": "🇬🇧" },
+    { "id": "njemački", "naziv": "Njemački jezik", "ikona": "🇩🇪" },
+    { "id": "vjeronauk", "naziv": "Katolički vjeronauk", "ikona": "✝️" },
+    { "id": "filozofija", "naziv": "Filozofija i logika", "ikona": "🤔" },
+    { "id": "glazba", "naziv": "Glazbena umjetnost", "ikona": "🎵" },
+    { "id": "likovna", "naziv": "Likovna umjetnost", "ikona": "🎨" },
+    { "id": "tjelesna", "naziv": "Tjelesna i zdravstvena kultura", "ikona": "⚽" }
+  ],
+  "pitanja": [
+    {
+      "id": "hrv-01",
+      "kategorijaId": "hrvatski",
+      "pitanje": "Tko je autor drame „Gospoda Glembajevi”?",
+      "opcije": ["Miroslav Krleža", "Ranko Marinković", "Tin Ujević", "Antun Gustav Matoš"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "hrv-02",
+      "kategorijaId": "hrvatski",
+      "pitanje": "Koje pismo je iskorišteno na Bašćanskoj ploči?",
+      "opcije": ["Latinica", "Glagoljica", "Ćirilica", "Bosančica"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "hrv-03",
+      "kategorijaId": "hrvatski",
+      "pitanje": "Tko je napisao poemu „Smrt Smail-age Čengića”?",
+      "opcije": ["Petar Preradović", "Stanko Vraz", "Ivan Mažuranić", "Andrija Kačić Miošić"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-01",
+      "kategorijaId": "latinski",
+      "pitanje": "Što latinska riječ „aqua” znači?",
+      "opcije": ["vatra", "voda", "zrak", "zemlja"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "lat-02",
+      "kategorijaId": "latinski",
+      "pitanje": "Koliko padeža ima latinski jezik?",
+      "opcije": ["4", "5", "6", "7"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-03",
+      "kategorijaId": "latinski",
+      "pitanje": "Tko je napisao „Commentarii de bello Gallico”?",
+      "opcije": ["Ciceron", "Ovidije", "Vergilije", "Gaj Julije Cezar"],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "grk-01",
+      "kategorijaId": "grčki",
+      "pitanje": "Što znači starogrčka riječ „ξένος” (ksenos)?",
+      "opcije": ["ratnik", "stranac, gost", "kralj", "učitelj"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "grk-02",
+      "kategorijaId": "grčki",
+      "pitanje": "Tko je autor epova „Ilijada” i „Odiseja”?",
+      "opcije": ["Heziod", "Sapfo", "Homer", "Pindar"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "grk-03",
+      "kategorijaId": "grčki",
+      "pitanje": "Koje grčko slovo izgovara se kao „f”?",
+      "opcije": ["χ (hi)", "ψ (psi)", "θ (teta)", "φ (fi)"],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "mat-01",
+      "kategorijaId": "matematika",
+      "pitanje": "Koliko je 12 × 12?",
+      "opcije": ["124", "144", "148", "156"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "mat-02",
+      "kategorijaId": "matematika",
+      "pitanje": "Koliki je zbroj unutarnjih kutova trokuta (u stupnjevima)?",
+      "opcije": ["90", "180", "270", "360"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "mat-03",
+      "kategorijaId": "matematika",
+      "pitanje": "Kolika je vrijednost broja π zaokružena na dvije decimale?",
+      "opcije": ["3,12", "3,14", "3,16", "3,18"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "pov-01",
+      "kategorijaId": "povijest",
+      "pitanje": "U kojoj je godini osvojen (pao) Carigrad?",
+      "opcije": ["1096.", "1204.", "1453.", "1492."],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "pov-02",
+      "kategorijaId": "povijest",
+      "pitanje": "Tko je bio prvi hrvatski kralj?",
+      "opcije": ["Tomislav", "Zvonimir", "Krešimir II.", "Držislav"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "pov-03",
+      "kategorijaId": "povijest",
+      "pitanje": "U kojoj je godini počeo Prvi svjetski rat?",
+      "opcije": ["1878.", "1905.", "1912.", "1914."],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "geo-01",
+      "kategorijaId": "geografija",
+      "pitanje": "Koji je najviši vrh Hrvatske?",
+      "opcije": ["Sinjal na Dinali", "Vaganski vrh", "Sveti Jure", "Medvednica"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "geo-02",
+      "kategorijaId": "geografija",
+      "pitanje": "S koliko država graniči Hrvatska?",
+      "opcije": ["4", "5", "6", "7"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "geo-03",
+      "kategorijaId": "geografija",
+      "pitanje": "Koji je najveći hrvatski otok (po površini)?",
+      "opcije": ["Krk", "Cres", "Brač", "Hvar"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "bio-01",
+      "kategorijaId": "biologija",
+      "pitanje": "U kojem se staničnom organelu odvija stanično disanje?",
+      "opcije": ["u jezgri", "u ribosomu", "u mitohondriju", "u vakuoli"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "bio-02",
+      "kategorijaId": "biologija",
+      "pitanje": "Koliko kromosoma ima ljudska tjelesna (somatska) stanica?",
+      "opcije": ["23", "44", "46", "48"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "bio-03",
+      "kategorijaId": "biologija",
+      "pitanje": "Koji plin biljke troše tijekom fotosinteze?",
+      "opcije": ["kisik", "dušik", "helij", "ugljikov dioksid"],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "kem-01",
+      "kategorijaId": "kemija",
+      "pitanje": "Koji je kemijski simbol zlata?",
+      "opcije": ["Ag", "Au", "Fe", "Cu"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "kem-02",
+      "kategorijaId": "kemija",
+      "pitanje": "Koliko atoma vodika ima u molekuli vode?",
+      "opcije": ["1", "2", "3", "4"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "kem-03",
+      "kategorijaId": "kemija",
+      "pitanje": "Što pH vrijednost opisuje?",
+      "opcije": ["temperaturu", "gustoću", "kiselost otopine", "električni napon"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "fiz-01",
+      "kategorijaId": "fizika",
+      "pitanje": "Koliko iznosi ubrzanje slobodnog pada na Zemlji?",
+      "opcije": ["oko 3,71 m/s²", "oko 6,67 m/s²", "oko 9,81 m/s²", "oko 12,4 m/s²"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "fiz-02",
+      "kategorijaId": "fizika",
+      "pitanje": "Tko je razvio teoriju relativnosti?",
+      "opcije": ["Isaac Newton", "Albert Einstein", "Nikola Tesla", "Max Planck"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "fiz-03",
+      "kategorijaId": "fizika",
+      "pitanje": "Koja je jedinica snage u SI sustavu?",
+      "opcije": ["džul (J)", "njutn (N)", "vat (W)", "paskal (Pa)"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "inf-01",
+      "kategorijaId": "informatika",
+      "pitanje": "Što znači kratica HTML?",
+      "opcije": ["HyperText Markup Language", "High Tech Modern Language", "Home Tool Markup Logic", "Hyper Transfer Machine Language"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "inf-02",
+      "kategorijaId": "informatika",
+      "pitanje": "Koliko bitova ima jedan bajt?",
+      "opcije": ["4", "8", "16", "32"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "inf-03",
+      "kategorijaId": "informatika",
+      "pitanje": "Koji je najveći broj koji se može zapisati s jednim bajtom?",
+      "opcije": ["127", "128", "255", "256"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "eng-01",
+      "kategorijaId": "engleski",
+      "pitanje": "Kako se na engleskome kaže „knjižnica”?",
+      "opcije": ["bookstore", "library", "bookshop", "laboratory"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "eng-02",
+      "kategorijaId": "engleski",
+      "pitanje": "Koji je prošli (simple past) oblik glagola „go”?",
+      "opcije": ["goed", "gone", "went", "going"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "eng-03",
+      "kategorijaId": "engleski",
+      "pitanje": "Što znači engleska pridjevka „diligent”?",
+      "opcije": ["lijen", "marljiv", "društven", "sretan"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "nje-01",
+      "kategorijaId": "njemački",
+      "pitanje": "Što znači njemačka riječ „Haus”?",
+      "opcije": ["kuća", "konj", "kapa", "dvorište"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "nje-02",
+      "kategorijaId": "njemački",
+      "pitanje": "Kako se na njemačkome kaže „hvala”?",
+      "opcije": ["bitte", "danke", "entschuldigung", "guten Tag"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "nje-03",
+      "kategorijaId": "njemački",
+      "pitanje": "Koji član odgovara riječi „Mädchen” (djevojčica)?",
+      "opcije": ["der", "die", "das", "den"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "vje-01",
+      "kategorijaId": "vjeronauk",
+      "pitanje": "Koliko sakramenata ima Katolička Crkva?",
+      "opcije": ["5", "6", "7", "8"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "vje-02",
+      "kategorijaId": "vjeronauk",
+      "pitanje": "Tko je bio prvi papa?",
+      "opcije": ["sv. Petar", "sv. Pavao", "sv. Ivan", "sv. Luka"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "vje-03",
+      "kategorijaId": "vjeronauk",
+      "pitanje": "Koja je prva knjiga Biblije?",
+      "opcije": ["Izlazak", "Postanak", "Levitski zakonik", "Brojevi"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "fil-01",
+      "kategorijaId": "filozofija",
+      "pitanje": "Tko je izrekao „Mislim, dakle postojim”?",
+      "opcije": ["Platon", "Sokrat", "René Descartes", "Immanuel Kant"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "fil-02",
+      "kategorijaId": "filozofija",
+      "pitanje": "Koji je grčki mislioc bio učitelj Aleksandra Velikoga?",
+      "opcije": ["Aristotel", "Heraklit", "Demokrit", "Pitagora"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "fil-03",
+      "kategorijaId": "filozofija",
+      "pitanje": "Što je silogizam?",
+      "opcije": ["vrsta retoričke figure", "zaključak iz dviju premisa i konkluzije", "dokaz proturječjem", "definicija pojma"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "glz-01",
+      "kategorijaId": "glazba",
+      "pitanje": "Koliko crta ima notni sustav (linije)?",
+      "opcije": ["4", "5", "6", "7"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "glz-02",
+      "kategorijaId": "glazba",
+      "pitanje": "Koji je skladatelj poznat po nokturnima za klavir?",
+      "opcije": ["Richard Wagner", "Franz Liszt", "Giuseppe Verdi", "Frédéric Chopin"],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "glz-03",
+      "kategorijaId": "glazba",
+      "pitanje": "Kako se zove znak koji u notama označava tišinu?",
+      "opcije": ["pauza", "predznak", "koralj", "takt"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "lik-01",
+      "kategorijaId": "likovna",
+      "pitanje": "Tko je naslikao „Mona Lisu”?",
+      "opcije": ["Michelangelo", "Leonardo da Vinci", "Raffael", "Botticelli"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "lik-02",
+      "kategorijaId": "likovna",
+      "pitanje": "Koje su primarne boje u slikarstvu?",
+      "opcije": ["crvena, žuta, plava", "zelena, narančasta, ljubičasta", "crna, bijela, siva", "crvena, zelena, plava"],
+      "tocanIndeks": 0,
+      "vrijemeSekunde": 25
+    },
+    {
+      "id": "lik-03",
+      "kategorijaId": "likovna",
+      "pitanje": "Tko je autor slike „Guernica”?",
+      "opcije": ["Salvador Dalí", "Joan Miró", "Pablo Picasso", "Marc Chagall"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 30
+    },
+    {
+      "id": "tje-01",
+      "kategorijaId": "tjelesna",
+      "pitanje": "Koliko igrača jedne ekipe je na terenu u rukometu?",
+      "opcije": ["5", "6", "7", "11"],
+      "tocanIndeks": 2,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "tje-02",
+      "kategorijaId": "tjelesna",
+      "pitanje": "Koliko igrača jedne ekipe je na terenu u odbojci?",
+      "opcije": ["5", "6", "7", "9"],
+      "tocanIndeks": 1,
+      "vrijemeSekunde": 20
+    },
+    {
+      "id": "tje-03",
+      "kategorijaId": "tjelesna",
+      "pitanje": "Koji sport NE pripada atletici?",
+      "opcije": ["skok u dalj", "trčanje na 100 m", "bacanje kugle", "biciklizam"],
+      "tocanIndeks": 3,
+      "vrijemeSekunde": 20
+    }
+  ]
+}
