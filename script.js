@@ -180,6 +180,36 @@ function nazivKategorije(id) {
   return k ? k.naziv : "(nepoznata kategorija)";
 }
 
+/* Koliko se nasumičnih pitanja vuče iz kategorije u jednoj partiji */
+const BROJ_PITANJA_U_PARTIJI = 10;
+
+function izmijesaj(polje) {
+  const kopija = [...polje];
+  for (let i = kopija.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [kopija[i], kopija[j]] = [kopija[j], kopija[i]];
+  }
+  return kopija;
+}
+
+/* Usporedba odgovora: mala/velika slova, višestruki razmaci, dijakritike i
+   točka na kraju ne utječu ("Aqua " == "aqua", "ć" == "c") */
+function normalizirajOdgovor(tekst) {
+  return String(tekst)
+    .trim()
+    .toLowerCase()
+    .replace(/[.,!?;:]+$/, "")
+    .replace(/\s+/g, " ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/ð/g, "d");
+}
+
+function tipPitanja(p) {
+  return p.tip === "pisanje" || p.tip === "ispunjavanje" ? p.tip : "opcije";
+}
+
 /* ============ UREĐIVAČ: KATEGORIJE ============ */
 
 function renderKategorijaPopis() {
@@ -296,14 +326,21 @@ function renderPitanjaPopis() {
     return;
   }
 
+  const OZNAKE_TIPA = { opcije: "◉ odabir A–D", pisanje: "✎ pisanje", ispunjavanje: "▭ ispunjavanje" };
+
   vidljiva.forEach((p) => {
+    const tip = tipPitanja(p);
+    const tocanTekst = tip === "opcije"
+      ? (p.opcije || [])[p.tocanIndeks] || "—"
+      : (p.tocanOdgovor || ["—"])[0];
     const li = document.createElement("li");
     li.className = "question-item";
     li.innerHTML = `
       <div class="q-text">${izbjegnijiHtml(p.pitanje)}</div>
       <div class="q-meta">
         <span class="cat-badge">${izbjegnijiHtml((kategorijaPoId(p.kategorijaId) || {}).ikona || "📚")} ${izbjegnijiHtml(nazivKategorije(p.kategorijaId))}</span>
-        · ✔ ${izbjegnijiHtml(p.opcije[p.tocanIndeks])} · ⏱ ${p.vrijemeSekunde || 30} s
+        · <span class="tip-badge">${OZNAKE_TIPA[tip]}</span>
+        · ✔ ${izbjegnijiHtml(tocanTekst)} · ⏱ ${p.vrijemeSekunde || 30} s
       </div>
       <div class="q-actions">
         <button class="btn small outline" data-action="edit">Uredi</button>
@@ -321,8 +358,21 @@ function resetirajPitanjaFormu() {
   $("form-title").textContent = "Dodaj novo pitanje";
   $("question-form").reset();
   $("q-time").value = 30;
+  $("q-tocan").value = "";
+  $("q-varijante").value = "";
   document.querySelector('input[name="correct-option"][value="0"]').checked = true;
+  azurirajFormuPoTipu();
   $("btn-cancel-edit").classList.add("hidden");
+}
+
+/* Prikazuje/sakriva polja ovisno o tipu pitanja */
+function azurirajFormuPoTipu() {
+  const tip = $("q-tip").value;
+  $("opcije-blok").classList.toggle("hidden", tip !== "opcije");
+  $("upis-blok").classList.toggle("hidden", tip === "opcije");
+  $("upis-hint").style.display = tip === "ispunjavanje" ? "" : "none";
+  document.querySelectorAll("#opcije-blok .q-option").forEach((i) => (i.required = tip === "opcije"));
+  $("q-tocan").required = tip !== "opcije";
 }
 
 function zapocniUredivanjePitanja(id) {
@@ -332,10 +382,19 @@ function zapocniUredivanjePitanja(id) {
   $("form-title").textContent = "Uredi pitanje";
   $("q-category").value = p.kategorijaId;
   $("q-text").value = p.pitanje;
-  document.querySelectorAll(".q-option").forEach((input) => {
-    input.value = p.opcije[Number(input.dataset.index)] || "";
-  });
-  document.querySelector(`input[name="correct-option"][value="${p.tocanIndeks}"]`).checked = true;
+  $("q-tip").value = tipPitanja(p);
+  azurirajFormuPoTipu();
+  if (tipPitanja(p) === "opcije") {
+    document.querySelectorAll(".q-option").forEach((input) => {
+      input.value = p.opcije[Number(input.dataset.index)] || "";
+    });
+    document.querySelector(`input[name="correct-option"][value="${p.tocanIndeks}"]`).checked = true;
+    $("q-tocan").value = "";
+    $("q-varijante").value = "";
+  } else {
+    $("q-tocan").value = (p.tocanOdgovor || [""])[0] || "";
+    $("q-varijante").value = (p.tocanOdgovor || []).slice(1).join(", ");
+  }
   $("q-time").value = p.vrijemeSekunde || 30;
   $("btn-cancel-edit").classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -352,25 +411,38 @@ function izbrisiPitanje(id) {
 
 $("question-form").addEventListener("submit", (e) => {
   e.preventDefault();
+  const tip = $("q-tip").value;
   const tekst = $("q-text").value.trim();
-  const opcije = [...document.querySelectorAll(".q-option")].map((i) => i.value.trim());
-  if (!tekst || opcije.some((o) => !o)) {
-    prikaziToast("Ispuni pitanje i sve četiri odgovora");
+  const kategorijaId = $("q-category").value;
+  if (!tekst) { prikaziToast("Upiši tekst pitanja"); return; }
+  if (!kategorijaId) { prikaziToast("Prvo dodaj barem jednu kategoriju"); return; }
+  if (tip === "ispunjavanje" && !tekst.includes("___")) {
+    prikaziToast("Za ispunjavanje uključi prazninu ___ u tekst pitanja");
     return;
   }
-  const kategorijaId = $("q-category").value;
-  if (!kategorijaId) { prikaziToast("Prvo dodaj barem jednu kategoriju"); return; }
-  const tocanIndeks = Number(document.querySelector('input[name="correct-option"]:checked').value);
   const vrijemeSekunde = Math.min(300, Math.max(5, Number($("q-time").value) || 30));
 
+  let sadrzaj;
+  if (tip === "opcije") {
+    const opcije = [...document.querySelectorAll(".q-option")].map((i) => i.value.trim());
+    if (opcije.some((o) => !o)) { prikaziToast("Ispuni sve četiri odgovora"); return; }
+    const tocanIndeks = Number(document.querySelector('input[name="correct-option"]:checked').value);
+    sadrzaj = { opcije, tocanIndeks };
+  } else {
+    const glavni = $("q-tocan").value.trim();
+    const varijante = $("q-varijante").value.split(",").map((v) => v.trim()).filter(Boolean);
+    if (!glavni) { prikaziToast("Upiši točan odgovor"); return; }
+    sadrzaj = { tocanOdgovor: [glavni, ...varijante] };
+  }
+
   if (pitanjeZaUredivanje) {
-    const p = pitanja.find((x) => x.id === pitanjeZaUredivanje);
-    if (p) Object.assign(p, { kategorijaId, pitanje: tekst, opcije, tocanIndeks, vrijemeSekunde });
+    const i = pitanja.findIndex((x) => x.id === pitanjeZaUredivanje);
+    if (i >= 0) pitanja[i] = { ...pitanja[i], kategorijaId, pitanje: tekst, tip, vrijemeSekunde, ...sadrzaj };
     prikaziToast("Pitanje ažurirano");
   } else {
     pitanja.push({
       id: "p" + Date.now() + Math.random().toString(36).slice(2, 7),
-      kategorijaId, pitanje: tekst, opcije, tocanIndeks, vrijemeSekunde,
+      kategorijaId, pitanje: tekst, tip, vrijemeSekunde, ...sadrzaj,
     });
     prikaziToast("Pitanje dodano");
   }
@@ -380,6 +452,8 @@ $("question-form").addEventListener("submit", (e) => {
   renderPopunSelektore();
   renderPitanjaPopis();
 });
+
+$("q-tip").addEventListener("change", azurirajFormuPoTipu);
 
 $("btn-cancel-edit").addEventListener("click", resetirajPitanjaFormu);
 $("filter-category").addEventListener("change", renderPitanjaPopis);
@@ -410,10 +484,27 @@ function validirajUvoz(podatak) {
     }
   }
   for (const p of novaPitanja) {
-    if (!p || typeof p.kategorijaId !== "string" || typeof p.pitanje !== "string" ||
-        !Array.isArray(p.opcije) || p.opcije.length < 2 || p.opcije.length > 4 ||
-        !Number.isInteger(p.tocanIndeks) || p.tocanIndeks < 0 || p.tocanIndeks >= p.opcije.length) {
-      return { greska: `Nevaljano pitanje (id: ${p && p.id ? p.id : "?"}): treba \"kategorijaId\", \"pitanje\", 2–4 \"opcije\" i \"tocanIndeks\".` };
+    const idStr = p && p.id ? p.id : "?";
+    if (!p || typeof p.kategorijaId !== "string" || typeof p.pitanje !== "string") {
+      return { greska: `Nevaljano pitanje (id: ${idStr}): treba \"kategorijaId\" i \"pitanje\".` };
+    }
+    const tip = p.tip || "opcije";
+    if (!["opcije", "pisanje", "ispunjavanje"].includes(tip)) {
+      return { greska: `Pitanje (id: ${idStr}) ima nepoznat \"tip\": \"${tip}\". Dozvoljeno: opcije, pisanje, ispunjavanje.` };
+    }
+    if (tip === "opcije") {
+      if (!Array.isArray(p.opcije) || p.opcije.length < 2 || p.opcije.length > 4 ||
+          !Number.isInteger(p.tocanIndeks) || p.tocanIndeks < 0 || p.tocanIndeks >= p.opcije.length) {
+        return { greska: `Pitanje s odabirom (id: ${idStr}) treba 2–4 \"opcije\" i valjan \"tocanIndeks\".` };
+      }
+    } else {
+      if (!Array.isArray(p.tocanOdgovor) || p.tocanOdgovor.length < 1 ||
+          p.tocanOdgovor.some((t) => typeof t !== "string" || !t.trim())) {
+        return { greska: `Pitanje tipa \"${tip}\" (id: ${idStr}) treba \"tocanOdgovor\" — polje s barem jednim točnim odgovorom.` };
+      }
+      if (tip === "ispunjavanje" && !p.pitanje.includes("___")) {
+        return { greska: `Pitanje tipa \"ispunjavanje\" (id: ${idStr}) treba prazninu ___ u tekstu pitanja.` };
+      }
     }
   }
   return { noveKategorije, novaPitanja };
@@ -434,12 +525,14 @@ function primijeniUvoz(noveKategorije, novaPitanja, tise = false) {
       if (!tise) prikaziToast(`❌ Pitanje "${p.id}" upućuje na nepoznatu kategoriju "${p.kategorijaId}" — preskočeno.`);
       continue;
     }
-    const postojce = pitanja.find((x) => x.id === p.id);
-    const normalizirano = {
-      id: p.id, kategorijaId: p.kategorijaId, pitanje: p.pitanje, opcije: p.opcije,
-      tocanIndeks: p.tocanIndeks, vrijemeSekunde: p.vrijemeSekunde || 30,
-    };
-    if (postojce) { Object.assign(postojce, normalizirano); azuriranaPit++; }
+    const tip = p.tip || "opcije";
+    const normalizirano = tip === "opcije"
+      ? { id: p.id, kategorijaId: p.kategorijaId, pitanje: p.pitanje, opcije: p.opcije,
+          tocanIndeks: p.tocanIndeks, vrijemeSekunde: p.vrijemeSekunde || 30 }
+      : { id: p.id, kategorijaId: p.kategorijaId, pitanje: p.pitanje, tip,
+          tocanOdgovor: p.tocanOdgovor, vrijemeSekunde: p.vrijemeSekunde || 30 };
+    const i = pitanja.findIndex((x) => x.id === p.id);
+    if (i >= 0) { pitanja[i] = normalizirano; azuriranaPit++; }
     else { pitanja.push(normalizirano); dodanaPit++; }
   }
 
@@ -539,7 +632,7 @@ function pokreniOdabirKategorije() {
 
   const svi = document.createElement("button");
   svi.className = "category-card category-all";
-  svi.innerHTML = `<span class="cat-icon">🎲</span><span class="cat-name">Sve kategorije</span><span class="hint">${pitanja.length} pitanja</span>`;
+  svi.innerHTML = `<span class="cat-icon">🎲</span><span class="cat-name">Sve kategorije</span><span class="hint">${pitanja.length} pitanja → igra se ${Math.min(BROJ_PITANJA_U_PARTIJI, pitanja.length)} nasumičnih</span>`;
   svi.addEventListener("click", () => pokreniIgru(null));
   kontejner.appendChild(svi);
 
@@ -548,7 +641,10 @@ function pokreniOdabirKategorije() {
     if (!broj) return;
     const btn = document.createElement("button");
     btn.className = "category-card";
-    btn.innerHTML = `<span class="cat-icon">${izbjegnijiHtml(k.ikona || "📚")}</span><span class="cat-name">${izbjegnijiHtml(k.naziv)}</span><span class="hint">${broj} pitanja</span>`;
+    const hint = broj > BROJ_PITANJA_U_PARTIJI
+      ? `${broj} pitanja → igra se ${BROJ_PITANJA_U_PARTIJI} nasumičnih`
+      : `${broj} pitanja`;
+    btn.innerHTML = `<span class="cat-icon">${izbjegnijiHtml(k.ikona || "📚")}</span><span class="cat-name">${izbjegnijiHtml(k.naziv)}</span><span class="hint">${hint}</span>`;
     btn.addEventListener("click", () => pokreniIgru(k.id));
     kontejner.appendChild(btn);
   });
@@ -562,7 +658,10 @@ function pokreniIgru(kategorijaId) {
     prikaziToast("Nema pitanja u toj kategoriji — pitaj uređivača da ih doda!");
     return;
   }
-  igra.pitanja = dostupna;
+  igra.pitanja = izmijesaj(dostupna).slice(0, BROJ_PITANJA_U_PARTIJI);
+  if (dostupna.length > igra.pitanja.length) {
+    prikaziToast(`🎲 Nasumično odabrano ${igra.pitanja.length} od ${dostupna.length} pitanja`);
+  }
   igra.trenutno = 0;
   igra.tocno = 0;
   igra.vremena = [];
@@ -588,14 +687,32 @@ function prikaziPitanje() {
 
   const opcijeEl = $("quiz-options");
   opcijeEl.innerHTML = "";
-  const slova = ["A", "B", "C", "D"];
-  p.opcije.forEach((opcija, i) => {
-    const btn = document.createElement("button");
-    btn.className = "option-btn";
-    btn.innerHTML = `<strong>${slova[i]}.</strong> ${izbjegnijiHtml(opcija)}`;
-    btn.addEventListener("click", () => odgovori(i));
-    opcijeEl.appendChild(btn);
-  });
+
+  if (tipPitanja(p) === "opcije") {
+    const slova = ["A", "B", "C", "D"];
+    p.opcije.forEach((opcija, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = `<strong>${slova[i]}.</strong> ${izbjegnijiHtml(opcija)}`;
+      btn.addEventListener("click", () => odgovori(i));
+      opcijeEl.appendChild(btn);
+    });
+  } else {
+    const red = document.createElement("div");
+    red.className = "answer-row";
+    red.innerHTML = `
+      <input type="text" id="answer-input" autocomplete="off" spellcheck="false"
+        placeholder="${tipPitanja(p) === "ispunjavanje" ? "Upiši riječ za ___…" : "Upiši svoj odgovor…"}" />
+      <button type="button" id="answer-check" class="btn primary">Provjeri</button>
+    `;
+    opcijeEl.appendChild(red);
+    const input = $("answer-input");
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); provjeriUpisaniOdgovor(); }
+    });
+    $("answer-check").addEventListener("click", provjeriUpisaniOdgovor);
+    input.focus();
+  }
 
   pokreniTajmer(p.vrijemeSekunde || 30);
 }
@@ -630,6 +747,22 @@ function azurirajTajmerTraku() {
 
 function odgovori(index) {
   if (igra.odgovoreno || igra.zavrseno) return;
+  const p = igra.pitanja[igra.trenutno];
+  const jeTocno = tipPitanja(p) === "opcije" && index === p.tocanIndeks;
+  zabiljeziOdgovor(jeTocno, index, `Točan odgovor: ${p.opcije[p.tocanIndeks]}`);
+}
+
+function provjeriUpisaniOdgovor() {
+  if (igra.odgovoreno || igra.zavrseno) return;
+  const p = igra.pitanja[igra.trenutno];
+  const upisano = $("answer-input") ? $("answer-input").value : "";
+  const jeTocno =
+    upisano.trim() !== "" &&
+    (p.tocanOdgovor || []).some((t) => normalizirajOdgovor(t) === normalizirajOdgovor(upisano));
+  zabiljeziOdgovor(jeTocno, null, `Točan odgovor: ${(p.tocanOdgovor || ["—"])[0]}`, upisano);
+}
+
+function zabiljeziOdgovor(jeTocno, index, otkrijTekst, upisano) {
   igra.odgovoreno = true;
   clearInterval(igra.tajmer);
 
@@ -638,20 +771,27 @@ function odgovori(index) {
   igra.vremena.push(proteklo);
   igra.ukupnoVrijeme += proteklo;
 
-  const gumbi = [...document.querySelectorAll(".option-btn")];
-  gumbi.forEach((g) => (g.disabled = true));
-  gumbi[p.tocanIndeks].classList.add("correct");
+  if (tipPitanja(p) === "opcije") {
+    const gumbi = [...document.querySelectorAll(".option-btn")];
+    gumbi.forEach((g) => (g.disabled = true));
+    if (gumbi[p.tocanIndeks]) gumbi[p.tocanIndeks].classList.add("correct");
+    if (index !== null && !jeTocno && gumbi[index]) gumbi[index].classList.add("wrong");
+  } else {
+    const input = $("answer-input");
+    const gumb = $("answer-check");
+    if (input) { input.disabled = true; input.classList.add(jeTocno ? "correct" : "wrong"); }
+    if (gumb) gumb.disabled = true;
+  }
 
   const otkrivanje = $("correct-answer-reveal");
-  otkrivanje.textContent = `Točan odgovor: ${p.opcije[p.tocanIndeks]}`;
+  otkrivanje.textContent = otkrijTekst;
   otkrivanje.classList.remove("hidden");
 
-  if (index === p.tocanIndeks) {
+  if (jeTocno) {
     igra.tocno += 1;
     prikaziToast(`Točno! (${formatirajVrijeme(proteklo)})`);
   } else {
-    if (index !== null) gumbi[index].classList.add("wrong");
-    prikaziToast(index === null ? "Vrijeme je isteklo!" : "Netočno!");
+    prikaziToast(index === null && upisano === undefined ? "Vrijeme je isteklo!" : "Netočno!");
   }
 
   $("quiz-score-live").textContent = `Točno: ${igra.tocno}`;

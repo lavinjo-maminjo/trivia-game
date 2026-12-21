@@ -86,9 +86,25 @@
           <label for="q-category">Kategorija (predmet)</label>
           <select id="q-category" required></select>
 
+          <label for="q-tip">Tip pitanja</label>
+          <select id="q-tip">
+            <option value="opcije">Odabir ponuđenih odgovora (A–D)</option>
+            <option value="pisanje">Pisanje odgovora (igrač upiše odgovor)</option>
+            <option value="ispunjavanje">Ispunjavanje praznina (dopuni rečenicu)</option>
+          </select>
+
           <label for="q-text">Tekst pitanja</label>
           <textarea id="q-text" rows="2" placeholder="Upiši pitanje…" required></textarea>
 
+          <div id="upis-blok" class="hidden">
+            <label for="q-tocan">Točan odgovor <span class="hint">(usporedba ne razlikuje velika/mala slova ni dijakritike)</span></label>
+            <input type="text" id="q-tocan" placeholder="npr. aqua" />
+            <label for="q-varijante">Prihvaćene varijante odgovora <span class="hint">(odvojene zapetom, neobavezno)</span></label>
+            <input type="text" id="q-varijante" placeholder="npr. da, daću, naravno" />
+            <p class="hint" id="upis-hint" style="display:none">Za „Ispunjavanje” upiši u tekst pitanja rečenicu s prazninom označenom s <code>___</code> (npr. „Alea iacta ___”).</p>
+          </div>
+
+          <div id="opcije-blok">
           <label>Odgovori <span class="hint">(označi krug uz točan odgovor)</span></label>
           <div id="options-inputs">
             <div class="option-row">
@@ -107,6 +123,7 @@
               <input type="radio" name="correct-option" value="3" title="Označi kao točan odgovor" />
               <input type="text" class="q-option" data-index="3" placeholder="Odgovor D" required />
             </div>
+          </div>
           </div>
 
           <label for="q-time">Vremensko ograničenje (sekunde)</label>
