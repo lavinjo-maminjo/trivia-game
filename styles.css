@@ -359,6 +359,31 @@ select:focus { outline: none; border-color: var(--primary); }
 .cat-icon { font-size: 1.8rem; }
 .cat-name { font-weight: 700; }
 
+/* Upisivanje odgovora (pisanje / ispunjavanje) */
+.answer-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.answer-row input {
+  flex: 1;
+  font-size: 1.05rem;
+  padding: 14px 16px;
+}
+
+#answer-input.correct { border-color: var(--correct); background: rgba(46, 204, 113, 0.12); }
+#answer-input.wrong { border-color: var(--wrong); background: rgba(231, 76, 60, 0.12); }
+
+.tip-badge {
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.5);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.76rem;
+}
+
 /* Otkrivanje točnog odgovora */
 .correct-reveal {
   margin-top: 20px;

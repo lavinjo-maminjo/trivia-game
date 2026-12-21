@@ -5,6 +5,10 @@ spaja s onim što je već u igri — po pravilu: **novi `id` → pitanje se doda
 postojeći `id` → pitanje se ažurira.** Zato nikad ne trebaš ručno ništa brisati u igri:
 sve se mijenja u JSON datoteci.
 
+> 🎲 **Partija se igra s 10 nasumično odabranih pitanja** iz odabrane kategorije
+> (ili iz svih kategorija). Baza može imati koliko god pitanja — igrač svaki put
+> dobiva drugačijih 10.
+
 Strukturu točno opisuje **`shema.json`** (JSON Schema, draft-07), a `pitanja.json`
 je živi primjer te strukture.
 
@@ -30,6 +34,30 @@ je živi primjer te strukture.
 }
 ```
 
+**Primjeri novih tipova pitanja:**
+
+```json
+{
+  "id": "lat-107",
+  "kategorijaId": "latinski-konjunktiv",
+  "tip": "pisanje",
+  "pitanje": "Napiši 1. osobu jednine prezensa konjunktiva glagola 'esse' (sam).",
+  "tocanOdgovor": ["sim"],
+  "vrijemeSekunde": 40
+}
+```
+
+```json
+{
+  "id": "lat-108",
+  "kategorijaId": "latinski-konjunktiv",
+  "tip": "ispunjavanje",
+  "pitanje": "Dopuni: „Ut desint vires, tamen est laudanda ___”.",
+  "tocanOdgovor": ["voluntas"],
+  "vrijemeSekunde": 45
+}
+```
+
 **Pravila koja uvijek vrijede:**
 
 | Polje | Pravilo |
@@ -40,6 +68,8 @@ je živi primjer te strukture.
 | `tocanIndeks` | 0–3 (0 = prvi odgovor/A, 1 = B, 2 = C, 3 = D) |
 | `vrijemeSekunde` | 5–300, bez njega je 30 |
 | `ikona` | jedan emoji (neobavezno, zadano 📚) |
+| `tip` | `opcije` (odabir A–D, zadano ako se izostavi), `pisanje` (igrač upiše odgovor) ili `ispunjavanje` (dopuna rečenice s prazninom `___`) |
+| `tocanOdgovor` | obavezno za `pisanje` i `ispunjavanje`: polje s barem jednim točnim odgovorom (prvi je glavni, ostali su prihvaćene varijante). Usporedba ne razlikuje velika/mala slova ni dijakritike |
 
 Igra **ne miješa** redoslijed odgovora — prikazuje ih točno kako su u polju. Zato
 ručno razmjesti odgovore (i provjeri `tocanIndeks`) da točan odgovor ne bude uvijek
@@ -84,11 +114,15 @@ PRAVILA KOJA MORAŠ POŠTOVATI:
 4. Svako pitanje ima 2–4 `opcije`, točan odgovor mora biti činjenično točan,
    a `tocanIndeks` pokazuje na njegov položaj (0 = prvi). Razmjesti odgovore
    tako da točan odgovor nije uvijek na istom mjestu.
-5. `vrijemeSekunde` neka bude 20–30 za laka pitanja, 30–45 za teža.
-6. Prije spremanja provjeri: (a) da je datoteka valjan JSON, (b) da svaki
+5. Za tip pitanja vrijedi: bez polja `tip` (ili s `"tip": "opcije"`) pitanje ima
+   2–4 `opcije` i `tocanIndeks`; s `"tip": "pisanje"` ili `"tip": "ispunjavanje"`
+   pitanje umjesto toga ima `tocanOdgovor` (polje s barem jednim točnim odgovorom),
+   a za `ispunjavanje` tekst pitanja mora sadržavati prazninu `___`.
+6. `vrijemeSekunde` neka bude 20–30 za laka pitanja, 30–45 za teža.
+7. Prije spremanja provjeri: (a) da je datoteka valjan JSON, (b) da svaki
    kategorijaId postoji među kategorijama, (c) da su svi id-jevi jedinstveni,
-   (d) da je tocanIndeks unutar raspona duljine opcija.
-7. Nemoj dirati ništa drugo u repozitoriju (index.html, script.js, styles.css…).
+   (d) da je tocanIndeks unutar raspona duljine opcija (za tip "opcije").
+8. Nemoj dirati ništa drugo u repozitoriju (index.html, script.js, styles.css…).
 
 NAČIN DOSTAVE: napravi zasebnu granu i pull request s promjenom samo u
 pitanja.json, uz kratak popis dodanih pitanja u opisu PR-a.

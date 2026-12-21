@@ -2055,6 +2055,26 @@
       ],
       "tocanIndeks": 2,
       "vrijemeSekunde": 30
+    },
+    {
+      "id": "lat-107",
+      "kategorijaId": "latinski-konjunktiv",
+      "tip": "pisanje",
+      "pitanje": "Napiši 1. osobu jednine prezensa konjunktiva glagola 'esse' (sam).",
+      "tocanOdgovor": [
+        "sim"
+      ],
+      "vrijemeSekunde": 40
+    },
+    {
+      "id": "lat-108",
+      "kategorijaId": "latinski-konjunktiv",
+      "tip": "ispunjavanje",
+      "pitanje": "Dopuni: „Ut desint vires, tamen est laudanda ___” (iako snaga nedostaje, volja je pohvalna).",
+      "tocanOdgovor": [
+        "voluntas"
+      ],
+      "vrijemeSekunde": 45
     }
   ]
 }

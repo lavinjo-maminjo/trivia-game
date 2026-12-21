@@ -4,24 +4,34 @@
   "title": "Baza pitanja – Trivia Arena (KNGZ)",
   "description": "Shema za brzi uvoz kategorija i pitanja. Datoteka moze sadrzavati cijeli objekt s kategorijama i pitanjima ili samo polje pitanja.",
   "type": "object",
-  "required": ["kategorije", "pitanja"],
+  "required": [
+    "kategorije",
+    "pitanja"
+  ],
   "additionalProperties": false,
   "properties": {
     "kategorije": {
       "type": "array",
       "description": "Popis kategorija (predmeta).",
-      "items": { "$ref": "#/definitions/kategorija" }
+      "items": {
+        "$ref": "#/definitions/kategorija"
+      }
     },
     "pitanja": {
       "type": "array",
       "description": "Popis pitanja. Svako pitanje pripada jednoj kategoriji preko kategorijaId.",
-      "items": { "$ref": "#/definitions/pitanje" }
+      "items": {
+        "$ref": "#/definitions/pitanje"
+      }
     }
   },
   "definitions": {
     "kategorija": {
       "type": "object",
-      "required": ["id", "naziv"],
+      "required": [
+        "id",
+        "naziv"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -47,7 +57,13 @@
     },
     "pitanje": {
       "type": "object",
-      "required": ["id", "kategorijaId", "pitanje", "opcije", "tocanIndeks"],
+      "required": [
+        "id",
+        "kategorijaId",
+        "pitanje",
+        "opcije",
+        "tocanIndeks"
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {
@@ -70,7 +86,10 @@
           "minItems": 2,
           "maxItems": 4,
           "description": "Ponudeni odgovori (2–4). Prva cetiri slova prikaza su A, B, C, D.",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "tocanIndeks": {
           "type": "integer",
@@ -84,8 +103,49 @@
           "maximum": 300,
           "description": "Vremensko ogranicenje za odgovor u sekundama.",
           "default": 30
+        },
+        "tip": {
+          "type": "string",
+          "enum": [
+            "opcije",
+            "pisanje",
+            "ispunjavanje"
+          ],
+          "description": "Tip pitanja: 'opcije' (odabir A–D, zadano), 'pisanje' (igrač upiše odgovor) ili 'ispunjavanje' (dopuna rečenice s prazninom ___). Ako se izostavi, tretira se kao 'opcije'.",
+          "default": "opcije"
+        },
+        "tocanOdgovor": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Obavezno za tip 'pisanje' i 'ispunjavanje': prvi element je glavni točan odgovor, ostali su prihvaćene varijante. Usporedba ne razlikuje velika/mala slova ni dijakritike."
         }
-      }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "opcije",
+            "tocanIndeks"
+          ]
+        },
+        {
+          "required": [
+            "tip",
+            "tocanOdgovor"
+          ],
+          "properties": {
+            "tip": {
+              "enum": [
+                "pisanje",
+                "ispunjavanje"
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }
