@@ -139,8 +139,13 @@ const igra = {
 const $ = (id) => document.getElementById(id);
 
 function prikaziPogled(naziv) {
+  const pogled = $("view-" + naziv);
+  if (!pogled) {
+    console.error("Nepostojeći pogled: view-" + naziv);
+    return;
+  }
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-  $("view-" + naziv).classList.add("active");
+  pogled.classList.add("active");
   window.scrollTo({ top: 0 });
 }
 
